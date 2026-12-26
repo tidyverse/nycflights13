@@ -21,6 +21,14 @@ airports <- raw %>%
   slice(1) %>%
   ungroup() # take first if duplicated
 
+# Dillant Hopkins Airport (EEN) has swapped/negated coordinates in airports.dat (#42)
+een <- airports$faa == "EEN" & airports$lon > 0
+if (any(een)) {
+  lat_een <- airports$lat[een]
+  airports$lat[een] <- airports$lon[een]
+  airports$lon[een] <- -lat_een
+}
+
 
 # Verify the results
 library(ggplot2)
